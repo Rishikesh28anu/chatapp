@@ -37,7 +37,7 @@ app.use(express.urlencoded({ extended: true }));
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
   max: 100, // limit each IP to 100 requests per windowMs
-  message: 'Too many requests from this IP, please try again later.'
+  message: 'too many requests from this IP, please try again later.'
 });
 app.use('/api/', limiter);
 
@@ -46,15 +46,15 @@ mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/chat-app'
   useNewUrlParser: true,
   useUnifiedTopology: true
 })
-  .then(() => console.log('✅ MongoDB connected successfully'))
+  .then(() => console.log(' mongodb connected successfully'))
   .catch(err => {
-    console.error('❌ MongoDB connection error:', err);
+    console.error(' mongodb connection error:', err);
     process.exit(1);
   });
 
 // Routes
 app.get('/', (req, res) => {
-  res.json({ message: 'Chat API Server Running', version: '1.0.0' });
+  res.json({ message: 'Chat Server Running', version: '1.0.0' });
 });
 
 app.use('/api/auth', authRoutes);
@@ -70,20 +70,17 @@ app.use((err, req, res, next) => {
     message: process.env.NODE_ENV === 'development' ? err.message : undefined
   });
 });
-
-// 404 handler
 app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });
 });
 
-// Initialize Socket.io
 socketHandler(io);
 
 // Start server
 const PORT = process.env.PORT || 5000;
 server.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
-  console.log(`📡 Socket.io server ready`);
+  console.log(` Server running on port ${PORT}`);
+  console.log(` Socket.io server ready`);
 });
 
 // Graceful shutdown
